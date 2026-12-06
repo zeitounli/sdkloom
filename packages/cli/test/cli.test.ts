@@ -239,3 +239,19 @@ test("import openapi writes sdk/index.ts with warnings, and refuses to overwrite
   assert.equal(swagger.code, 1);
   assert.match(swagger.err[0] ?? "", /only OpenAPI 3\.0 and 3\.1 are supported/);
 });
+
+test("init creates a project with default targets", async () => {
+  const result = await runIn({}, ["init"]);
+
+  assert.equal(result.code, 0);
+  assert.ok(result.out.includes("created a petstore SDK project:"));
+  assert.ok(result.out.includes("next: sdkloom build, then sdkloom test"));
+});
+
+test("init accepts a custom --targets flag and configures the project", async () => {
+  const result = await runIn({}, ["init", "--targets", "java,python"]);
+
+  assert.equal(result.code, 0);
+  assert.ok(result.out.includes("Configuring targets: java, python"));
+  assert.ok(result.out.includes("created a petstore SDK project:"));
+});
